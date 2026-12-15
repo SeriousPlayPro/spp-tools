@@ -1,0 +1,17 @@
+/* Model capture — SeriousPlayPro Tools (MIT) */
+.stc__head { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.stc__file { position: relative; overflow: hidden; cursor: pointer; }
+.stc__status { min-height: 1em; }
+.stc__grid { list-style: none !important; margin: 0 !important; padding: 0 !important; display: grid; gap: 14px; }
+.stc__grid > li { margin: 0 !important; padding-left: 0 !important; }
+.stc__grid > li::before { content: none !important; }
+.stc__card { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: 16px; padding: 12px !important; border: 1px solid var(--st-line); border-radius: var(--st-r); }
+.stc__img { width: 100%; height: auto; max-height: 320px; object-fit: contain; border-radius: 4px; background: var(--st-surface); }
+.stc__body { display: grid; gap: 10px; align-content: start; }
+.stc__row { display: grid; grid-template-columns: 1fr 12rem; gap: 10px; }
+.sptool .stc__titlein { font-weight: 600 !important; }
+.sptool .stc__storyin { min-height: 80px; }
+.stc__empty { padding: 20px !important; text-align: center; color: var(--st-muted); border: 1px dashed var(--st-line); border-radius: var(--st-r); }
+@media (max-width: 640px) {
+	.stc__head, .stc__card, .stc__row { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,26 @@
+/* Sharing round helper — SeriousPlayPro Tools (MIT) */
+.sts__setup { display: grid; gap: 14px; }
+.sts__lab { min-width: 72px; }
+.sts__opts { gap: 18px; }
+.sts__msg { color: var(--st-over); min-height: 1em; }
+.sts__round, .sts__fin { display: grid; gap: 10px; justify-items: center; text-align: center; }
+.sts__progress { margin: 0; }
+.sts__current { margin: 0; font-size: clamp(2rem, 7vw, 4rem); font-weight: 700; line-height: 1.1; word-break: break-word; }
+.sts__time { margin: 0; font-size: clamp(2.5rem, 9vw, 5.5rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.sts__bar { width: min(100%, 560px); height: 8px; background: var(--st-surface); border-radius: 4px; overflow: hidden; }
+.sts__bar span { display: block; height: 100%; background: var(--st-accent); transform-origin: left; transition: transform .25s linear; }
+.sts__next { margin: 0 0 6px; }
+.sts--soon .sts__time { color: var(--st-warn); }
+.sts--soon .sts__bar span { background: var(--st-warn); }
+.sts--over .sts__time { color: var(--st-over); }
+.sts--paused .sts__time { opacity: .5; }
+.sptool .st-btn:disabled { opacity: .4; cursor: default; }
+.sts__order { list-style: none !important; margin: 10px 0 0 !important; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; counter-reset: sts; }
+.sts__order li { margin: 0 !important; padding: 4px 10px !important; border-radius: 999px; border: 1px solid var(--st-line); font-size: .875rem; counter-increment: sts; }
+.sts__order li::before { content: counter(sts) ". " !important; color: var(--st-muted); position: static !important; background: none !important; width: auto !important; height: auto !important; }
+.sts__order li.is-current { background: var(--st-ink); color: var(--st-bg); border-color: var(--st-ink); }
+.sts__order li.is-current::before { color: inherit; }
+.sts__order li.is-done { color: var(--st-muted); text-decoration: line-through; }
+.st-fs .sts__current { font-size: clamp(3rem, 11vw, 9rem); }
+.st-fs .sts__time { font-size: clamp(3rem, 12vw, 10rem); }
+.st-fs .sts__bar { width: min(90vw, 1100px); height: 12px; }

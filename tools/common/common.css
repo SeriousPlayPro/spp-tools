@@ -1,0 +1,58 @@
+/* SeriousPlayPro Tools — shared look for the tools (MIT). Uses the site's colour tokens when present. */
+.sptool {
+	--st-ink: var(--ink, #14171a);
+	--st-muted: var(--muted, #5f6368);
+	--st-bg: var(--bg, #ffffff);
+	--st-surface: var(--surface, #f3f4f6);
+	--st-line: var(--line, #d9dce1);
+	--st-accent: var(--accent, #2457a6);
+	--st-on-accent: var(--on-accent, #ffffff);
+	--st-warn: #b26b00;
+	--st-over: #b3261e;
+	--st-ok: #1e7a46;
+	--st-r: var(--radius, 6px);
+	color: var(--st-ink);
+	background: var(--st-bg);
+	border: 1px solid var(--st-line);
+	border-radius: var(--st-r);
+	padding: clamp(16px, 3vw, 28px);
+	margin: 1.5rem 0;
+	display: grid;
+	gap: 18px;
+	font-family: inherit;
+}
+.sptool *, .sptool *::before, .sptool *::after { box-sizing: border-box; }
+.sptool [hidden] { display: none !important; }
+.sptool h3 { margin: 0; font-size: 1.125rem; }
+.st-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.st-row--center { justify-content: center; }
+.st-label { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--st-muted); }
+.st-small { font-size: .875rem; color: var(--st-muted); margin: 0; }
+.st-field { display: grid; gap: 6px; }
+.st-field > span { font-weight: 600; font-size: .9375rem; }
+
+/* controls — !important keeps our look inside themes that style every form element */
+.sptool .st-btn { font: inherit !important; font-size: 1rem !important; min-height: 44px; padding: 8px 16px !important; margin: 0 !important; border-radius: var(--st-r) !important; border: 1px solid var(--st-line) !important; background: var(--st-bg) !important; color: var(--st-ink) !important; cursor: pointer; line-height: 1.2; box-shadow: none !important; text-decoration: none !important; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.sptool .st-btn:hover { border-color: var(--st-accent) !important; }
+.sptool .st-btn--primary { background: var(--st-accent) !important; border-color: var(--st-accent) !important; color: var(--st-on-accent) !important; font-weight: 600; }
+.sptool .st-btn--big { min-width: 130px; font-size: 1.125rem !important; font-weight: 600; }
+.sptool .st-btn--small { min-height: 36px; padding: 4px 12px !important; font-size: .875rem !important; }
+.sptool .st-chip { font: inherit !important; font-size: .9375rem !important; min-height: 40px; padding: 6px 14px !important; margin: 0 !important; border-radius: 999px !important; border: 1px solid var(--st-line) !important; background: var(--st-surface) !important; color: var(--st-ink) !important; cursor: pointer; box-shadow: none !important; }
+.sptool .st-chip[aria-pressed="true"] { background: var(--st-ink) !important; color: var(--st-bg) !important; border-color: var(--st-ink) !important; }
+.sptool .st-btn:focus-visible, .sptool .st-chip:focus-visible, .sptool input:focus-visible, .sptool select:focus-visible, .sptool textarea:focus-visible { outline: 3px solid var(--st-accent) !important; outline-offset: 2px; }
+.sptool input[type=text], .sptool input[type=search], .sptool input[type=number], .sptool input[type=date], .sptool input[type=time], .sptool select, .sptool textarea { font: inherit !important; font-size: 1rem !important; min-height: 44px; padding: 8px 10px !important; margin: 0 !important; border: 1px solid var(--st-line) !important; border-radius: var(--st-r) !important; background: var(--st-bg) !important; color: var(--st-ink) !important; box-shadow: none !important; width: 100%; max-width: 100%; }
+.sptool textarea { min-height: 120px; line-height: 1.5; resize: vertical; }
+.sptool input[type=number] { width: 7.5em; }
+.sptool .st-check { display: inline-flex; align-items: center; gap: 8px; font-size: .9375rem; cursor: pointer; }
+.sptool .st-check input[type=checkbox], .sptool .st-check input[type=radio] { width: 18px; height: 18px; margin: 0 !important; accent-color: var(--st-accent); }
+.st-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.st-divider { border: 0; border-top: 1px solid var(--st-line); margin: 0; }
+.st-keys { font-size: .8125rem; color: var(--st-muted); text-align: center; margin: 0; }
+.st-keys kbd { font-family: inherit; font-size: .75rem; border: 1px solid var(--st-line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--st-surface); }
+
+/* full screen / projector */
+.sptool.st-fs { position: fixed; inset: 0; z-index: 99999; margin: 0; border: 0; border-radius: 0; overflow: auto; align-content: center; --st-ink: #f5f5f2; --st-bg: #0f1215; --st-surface: #23282e; --st-line: #3a4048; --st-muted: #a4abb3; --st-warn: #ffb547; --st-over: #ff7a70; --st-ok: #6fd39b; background: #0f1215; color: #f5f5f2; }
+.sptool:fullscreen { background: #0f1215; }
+.sptool.st-fs .st-hide-fs { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .sptool * { transition: none !important; animation: none !important; } }
+@media (max-width: 520px) { .sptool .st-btn--big { min-width: 0; flex: 1 1 40%; } }

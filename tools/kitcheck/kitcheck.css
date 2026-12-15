@@ -1,0 +1,31 @@
+/* Kit check-in list — SeriousPlayPro Tools (MIT) */
+.stk h3 { margin-top: 6px; }
+.stk__kits { display: grid; gap: 6px; }
+.stk__kitrow { display: grid; grid-template-columns: 1fr 6rem 6rem 7rem; gap: 10px; align-items: center; }
+.stk__kitrow--head { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--st-muted); }
+.sptool .stk__kitrow input[type=number] { width: 100% !important; }
+.stk__kitname { font-size: .9375rem; }
+.stk__state { font-size: .875rem; font-weight: 600; }
+.stk__state.is-ok { color: var(--st-ok); }
+.stk__state.is-miss { color: var(--st-over); }
+.stk__steps { display: grid; gap: 6px; }
+.stk__steps .st-label { margin: 6px 0 0; }
+.stk__list { list-style: none !important; margin: 0 !important; padding: 0 !important; display: grid; gap: 4px; }
+.stk__list li { margin: 0 !important; padding-left: 0 !important; }
+.stk__list li::before { content: none !important; }
+.sptool .stk__item { align-items: flex-start; padding: 6px 0; line-height: 1.45; }
+.sptool .stk__item input { margin-top: 2px !important; flex: 0 0 18px; }
+.stk__item input:checked + span { color: var(--st-muted); text-decoration: line-through; }
+.stk__aside { color: var(--st-muted); }
+.stk__progress { margin: 0; }
+@media (max-width: 560px) {
+	.stk__kitrow { grid-template-columns: 1fr 4.5rem 4.5rem; }
+	.stk__state { grid-column: 1 / -1; margin-top: -4px; }
+	.stk__kitrow--head span:last-child { display: none; }
+}
+@media print {
+	body.stk-printing * { visibility: hidden; }
+	body.stk-printing .stk, body.stk-printing .stk * { visibility: visible; }
+	body.stk-printing .stk { position: absolute; left: 0; top: 0; width: 100%; border: 0; }
+	.stk .st-btn { display: none !important; }
+}

@@ -1,0 +1,29 @@
+/* Brick calculator — SeriousPlayPro Tools (MIT) */
+.stb__form { display: grid; gap: 16px; }
+.sptool .stb__types { border: 0 !important; padding: 0 !important; margin: 0 !important; display: grid; gap: 8px; }
+.stb__types legend { font-weight: 600; font-size: .9375rem; margin-bottom: 6px; padding: 0; }
+.stb__type { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--st-line); border-radius: var(--st-r); cursor: pointer; }
+.stb__type:has(input:checked) { border-color: var(--st-accent); background: var(--st-surface); }
+.stb__type input { margin: 4px 0 0 !important; width: 18px; height: 18px; flex: 0 0 18px; accent-color: var(--st-accent); }
+.stb__type > span { display: grid; gap: 2px; }
+.stb__out { display: grid; gap: 12px; }
+.stb__list, .stb__notes { margin: 0 !important; padding: 0 !important; list-style: none !important; }
+.stb__list li, .stb__notes li { margin: 0 !important; padding-left: 0 !important; }
+.stb__list li::before { content: none !important; }
+.stb__item { display: grid; grid-template-columns: 9.5rem 1fr; gap: 14px; padding: 12px 0 !important; border-bottom: 1px solid var(--st-line); }
+.stb__item:first-child { border-top: 1px solid var(--st-line); }
+.stb__qty { display: grid; gap: 2px; }
+.stb__qty strong { font-size: 1.375rem; line-height: 1.2; }
+.stb__desc { display: grid; gap: 2px; }
+.stb__kit { font-weight: 600; }
+.stb__why { font-size: .9375rem; }
+.stb__notes { display: grid; gap: 6px; }
+.stb__notes li { position: relative; padding-left: 18px !important; font-size: .9375rem; }
+.stb__notes li::before { content: "•" !important; position: absolute; left: 4px; top: 0; color: var(--st-accent); background: none !important; width: auto !important; height: auto !important; }
+@media (max-width: 520px) { .stb__item { grid-template-columns: 1fr; gap: 4px; } }
+@media print {
+	body * { visibility: hidden; }
+	.stb, .stb * { visibility: visible; }
+	.stb { position: absolute; left: 0; top: 0; width: 100%; border: 0; }
+	.stb .st-btn, .stb__form, .stb .st-divider { display: none !important; }
+}
